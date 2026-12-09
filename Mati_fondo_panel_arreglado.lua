@@ -31,15 +31,16 @@ local christianPrivWindow = dist:CreateWindow({
   Transparent = true,
   Background = "rbxassetid://135438657838247",
   BackgroundImageTransparency = 0,
-  -- Deja visible la imagen detrás del contenido del panel.
+  -- Permite ver la imagen detrás del contenido del panel.
   HidePanelBackground = true,
   NewElements = false,
 })
 
--- WindUI ya crea la imagen desde la opción Background.
--- Solo aplicamos la transparencia; evitamos SetBackgroundImage,
--- que intenta acceder a una ruta interna que puede no existir.
-christianPrivWindow:SetBackgroundImageTransparency(0)
+-- Aplicar la imagen explícitamente después de crear la ventana.
+pcall(function()
+  christianPrivWindow:SetBackgroundImage("rbxassetid://135438657838247")
+  christianPrivWindow:SetBackgroundImageTransparency(0)
+end)
 
 christianPrivWindow:EditOpenButton({
   Title = "Mati",
